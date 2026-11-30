@@ -165,6 +165,7 @@ def test_execute(  # type: ignore[no-untyped-def]  # noqa: ANN201, D103
 
     patched_run_command.assert_called_once_with(
         "patched-command",
+        env=_instance.env,
         debug=False,
         check=True,
         command_borders=True,
@@ -235,3 +236,4 @@ def test_role_file(role_file, _instance):  # type: ignore[no-untyped-def]  # noq
 
 def test_roles_has_requirements_file(_instance):  # type: ignore[no-untyped-def]  # noqa: ANN201, PT019, D103
     assert not _instance._has_requirements_file()
+    
